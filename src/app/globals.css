@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme inline {
+    --color-primary: #059669;
+    --color-secondary: #022c22;
+    --color-accent: #f59e0b;
+}
+
+button {
+    @apply cursor-pointer;
+}
+
+.bg-hero {
+    background-image: url("/header.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
