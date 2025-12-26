@@ -3,6 +3,7 @@
 import signupSchema from "@/lib/validators/signup.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -35,7 +36,16 @@ const Signup = () => {
             setError(data.message);
             return;
         }
-        router.push("/");
+        const loggedInData = await signIn("credentials", {
+            email: formData.email,
+            password: formData.password,
+            redirect: false,
+        });
+        if (!loggedInData?.error) {
+            router.push("/user");
+        } else {
+            setError(loggedInData?.error);
+        }
     };
 
     return (

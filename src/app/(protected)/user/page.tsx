@@ -3,7 +3,7 @@ import { List, PlusCircle, User } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
 import ComplaintListTab from "./components/ComplaintListTab";
-import CreateTab from "./components/CreateTab";
+import CreateComplaint from "./components/CreateComplaint";
 import ProfileTab from "./components/ProfileTab";
 
 const Page = () => {
@@ -66,7 +66,7 @@ const Page = () => {
                 {/* Content Area */}
                 <div className="grow p-8 bg-gray-50">
                     {/* Create Complaint Tab */}
-                    {activeTab === "create" && <CreateTab />}
+                    {activeTab === "create" && <CreateComplaint />}
 
                     {/* List Tab */}
                     {activeTab === "list" && <ComplaintListTab />}

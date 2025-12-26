@@ -13,17 +13,17 @@ export const COMPLAINT_CATEGORIES = [
 ];
 
 export const STATUS_COLORS: Record<string, string> = {
-    Pending: "bg-yellow-100 text-yellow-800 border-yellow-200",
-    "Under Review": "bg-blue-100 text-blue-800 border-blue-200",
-    Approved: "bg-purple-100 text-purple-800 border-purple-200",
-    "In Progress": "bg-orange-100 text-orange-800 border-orange-200",
-    Solved: "bg-green-100 text-green-800 border-green-200",
+    pending: "bg-yellow-100 text-yellow-800 border-yellow-200",
+    under_review: "bg-blue-100 text-blue-800 border-blue-200",
+    approved: "bg-purple-100 text-purple-800 border-purple-200",
+    in_progress: "bg-orange-100 text-orange-800 border-orange-200",
+    solved: "bg-green-100 text-green-800 border-green-200",
 };
 
 export const TRANSLATED_STATUS: Record<string, string> = {
-    Pending: "অপেক্ষমান",
-    "Under Review": "পর্যালোচনাধীন",
-    Approved: "অনুমোদিত",
-    "In Progress": "কাজ চলছে",
-    Solved: "সমাধান হয়েছে",
+    pending: "অপেক্ষমান",
+    under_review: "পর্যালোচনাধীন",
+    approved: "অনুমোদিত",
+    in_progress: "কাজ চলছে",
+    solved: "সমাধান হয়েছে",
 };

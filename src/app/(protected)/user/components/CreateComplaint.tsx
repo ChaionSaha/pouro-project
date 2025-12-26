@@ -1,15 +1,20 @@
 import { COMPLAINT_CATEGORIES } from "@/lib/contants";
 import createComplaintSchema from "@/lib/validators/createComplaint.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MapPin } from "lucide-react";
+import { Loader2, MapPin } from "lucide-react";
 
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
+import createComplaint from "../actions/create-complaint";
 
-const CreateTab = () => {
-    const { register, handleSubmit } = useForm<
-        z.infer<typeof createComplaintSchema>
-    >({
+const CreateComplaint = () => {
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { isSubmitting, errors },
+    } = useForm<z.infer<typeof createComplaintSchema>>({
         defaultValues: {
             category: COMPLAINT_CATEGORIES[0],
             location: "",
@@ -17,13 +22,31 @@ const CreateTab = () => {
         },
         resolver: zodResolver(createComplaintSchema),
     });
+    const [serverError, setServerError] = useState<string | null>(null);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-    function handleCreateComplaint(
-        data: z.infer<typeof createComplaintSchema>
+    async function handleCreateComplaint(
+        formData: z.infer<typeof createComplaintSchema>
     ) {
-        console.log("Complaint Data:", data);
-        // এখানে আপনি আপনার API কল বা অন্যান্য লজিক যোগ করতে পারেন
+        setSuccessMessage(null);
+        setServerError(null);
+        const data = await createComplaint(formData);
+        if (!data.success) {
+            setServerError(data.message);
+            return;
+        }
+        reset();
+        setSuccessMessage("অভিযোগ সফলভাবে দাখিল করা হয়েছে");
+        setServerError(null);
     }
+
+    useEffect(() => {
+        if (successMessage) {
+            setTimeout(() => {
+                setSuccessMessage(null);
+            }, 5000);
+        }
+    }, [successMessage]);
 
     return (
         <div className="max-w-2xl mx-auto">
@@ -32,7 +55,7 @@ const CreateTab = () => {
             </h2>
             <form
                 onSubmit={handleSubmit(handleCreateComplaint)}
-                className="space-y-6"
+                className="flex flex-col gap-y-6"
             >
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -61,8 +84,8 @@ const CreateTab = () => {
                         />
                         <input
                             {...register("location", { required: true })}
-                            type="text"
                             required
+                            type="text"
                             placeholder="উদাহরণ: ওয়ার্ড নং ৫, কলেজ রোড"
                             className="w-full pl-10 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                         />
@@ -74,8 +97,8 @@ const CreateTab = () => {
                         বিস্তারিত বিবরণ
                     </label>
                     <textarea
-                        required
                         rows={4}
+                        required
                         placeholder="সমস্যার বিস্তারিত লিখুন..."
                         className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                         {...register("description", { required: true })}
@@ -98,10 +121,30 @@ const CreateTab = () => {
                             </div>
                         </div> */}
 
+                {errors && (
+                    <div className="flex flex-col gap-1">
+                        {Object.keys(errors).map((key) => (
+                            <p key={key} className="text-sm text-red-600">
+                                {errors[key as keyof typeof errors]?.message}
+                            </p>
+                        ))}
+                    </div>
+                )}
+                {serverError && (
+                    <p className="text-sm text-red-600">{serverError}</p>
+                )}
+                {successMessage && (
+                    <p className="text-sm text-green-600 text-center">
+                        {successMessage}
+                    </p>
+                )}
+
                 <button
+                    disabled={isSubmitting}
                     type="submit"
-                    className="w-full bg-primary hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-md"
+                    className="w-full bg-primary hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
+                    {isSubmitting && <Loader2 className="animate-spin me-2" />}
                     সাবমিট করুন
                 </button>
             </form>
@@ -109,4 +152,4 @@ const CreateTab = () => {
     );
 };
 
-export default CreateTab;
+export default CreateComplaint;
