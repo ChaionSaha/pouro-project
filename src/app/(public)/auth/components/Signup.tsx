@@ -5,8 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import z from "zod";
 import createUser from "../actions/create-user";
 
@@ -25,15 +25,12 @@ const Signup = () => {
         },
         resolver: zodResolver(signupSchema),
     });
-
-    const [error, setError] = useState<string | null>(null);
     const router = useRouter();
 
     const handleSignup = async (formData: z.infer<typeof signupSchema>) => {
-        setError(null);
         const data = await createUser(formData);
         if (!data.success) {
-            setError(data.message);
+            toast.error(data.message);
             return;
         }
         const loggedInData = await signIn("credentials", {
@@ -42,9 +39,10 @@ const Signup = () => {
             redirect: false,
         });
         if (!loggedInData?.error) {
+            toast.success("রেজিস্ট্রেশন সফলভাবে করা হয়েছে");
             router.push("/user");
         } else {
-            setError(loggedInData?.error);
+            toast.error(loggedInData?.error);
         }
     };
 
@@ -113,10 +111,6 @@ const Signup = () => {
                     {...register("password", { required: true })}
                 />
             </div>
-
-            {error && (
-                <p className="text-red-600 text-sm text-center">{error}</p>
-            )}
 
             <button
                 type="submit"

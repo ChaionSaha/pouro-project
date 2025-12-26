@@ -5,8 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import z from "zod";
 
 const Login = () => {
@@ -21,16 +21,15 @@ const Login = () => {
         },
         resolver: zodResolver(loginSchema),
     });
-    const [error, setError] = useState<string | null>(null);
     const router = useRouter();
 
     const handleLogin = async (formData: z.infer<typeof loginSchema>) => {
-        setError(null);
         const data = await signIn("credentials", {
             ...formData,
             redirect: false,
         });
-        if (data?.error) return setError(data.error);
+        if (data?.error) return toast.error(data.error);
+        toast.success("লগইন সফলভাবে করা হয়েছে");
         router.push("/user");
     };
 
@@ -64,9 +63,7 @@ const Login = () => {
                     {...register("password", { required: true })}
                 />
             </div>
-            {error && (
-                <p className="text-sm text-red-600 text-center">{error}</p>
-            )}
+
             <button
                 type="submit"
                 className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition disabled:opacity-50"

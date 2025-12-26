@@ -7,7 +7,13 @@ const ComplaintSchema = new Schema(
         description: { type: String, required: true },
         status: {
             type: String,
-            enum: ["pending", "in_progress", "resolved"],
+            enum: [
+                "pending",
+                "under_review",
+                "approved",
+                "in_progress",
+                "solved",
+            ],
             default: "pending",
         },
         userId: { type: Schema.Types.ObjectId, ref: "User", required: true },

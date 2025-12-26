@@ -1,6 +1,7 @@
 import SessionProvider from "@/providers/SessionProvider";
 import type { Metadata } from "next";
 import { Hind_Siliguri } from "next/font/google";
+import { Toaster } from "sonner";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import "./globals.css";
@@ -31,6 +32,7 @@ export default function RootLayout({
                     <Navbar />
                     <div className="grow">{children}</div>
                     <Footer />
+                    <Toaster position="top-right" richColors />
                 </body>
             </SessionProvider>
         </html>

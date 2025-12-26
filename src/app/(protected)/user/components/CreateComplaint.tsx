@@ -3,8 +3,9 @@ import createComplaintSchema from "@/lib/validators/createComplaint.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, MapPin } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import z from "zod";
 import createComplaint from "../actions/create-complaint";
 
@@ -36,17 +37,9 @@ const CreateComplaint = () => {
             return;
         }
         reset();
-        setSuccessMessage("অভিযোগ সফলভাবে দাখিল করা হয়েছে");
-        setServerError(null);
+        toast.success("অভিযোগ সফলভাবে দাখিল করা হয়েছে");
+        toast.error(data.message);
     }
-
-    useEffect(() => {
-        if (successMessage) {
-            setTimeout(() => {
-                setSuccessMessage(null);
-            }, 5000);
-        }
-    }, [successMessage]);
 
     return (
         <div className="max-w-2xl mx-auto">
