@@ -1,3 +1,4 @@
+import { authOptions } from "@/lib/auth";
 import { COMPLAINT_CATEGORIES } from "@/lib/contants";
 import {
     AlertTriangle,
@@ -10,6 +11,7 @@ import {
     Truck,
     Users,
 } from "lucide-react";
+import { getServerSession } from "next-auth";
 import Link from "next/link";
 
 const services = [
@@ -24,7 +26,9 @@ const services = [
     { icon: <Users size={32} />, title: "নাগরিক সেবা ও তথ্য" },
 ];
 
-export default function Home() {
+export default async function Home() {
+    const session = await getServerSession(authOptions);
+
     return (
         <div className="flex flex-col min-h-screen">
             {/* Hero Section */}
@@ -38,7 +42,13 @@ export default function Home() {
                         বা অভিযোগ আমাদের জানান, আমরা আছি আপনার পাশে।
                     </p>
                     <Link
-                        href="/login"
+                        href={
+                            session?.user
+                                ? session.user.role === "ADMIN"
+                                    ? "/admin"
+                                    : "/user"
+                                : "/auth"
+                        }
                         className="bg-accent hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105"
                     >
                         অভিযোগ করুন
