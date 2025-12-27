@@ -8,7 +8,7 @@ export default withAuth(
             return NextResponse.redirect(new URL("/admin", req.url));
         }
         if (token?.role === "USER" && req.nextUrl.pathname.includes("/admin")) {
-            return NextResponse.redirect(new URL("/user/dashboard", req.url));
+            return NextResponse.redirect(new URL("/user", req.url));
         }
 
         return NextResponse.next(); // Allow access to other paths
